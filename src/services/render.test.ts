@@ -68,4 +68,11 @@ describe("render", () => {
     expect(html).toContain("/sla-risks");
     expect(html).toContain("/recovery-posture");
   });
+
+  test.each(renderers)("%s canonicalizes to itself and has one h1", (label, fn) => {
+    const html = fn();
+    const file = label === "overview" ? "" : `${label}.html`;
+    expect(html).toContain(`<link rel="canonical" href="https://stores.kineticgain.com/${file}" />`);
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+  });
 });
